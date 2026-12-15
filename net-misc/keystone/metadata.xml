@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">keystone</remote-id>
+		<remote-id type="github">openstack/keystone</remote-id>
+	</upstream>
+	<longdescription>
+		Keystone is the OpenStack identity service.  It provides authentication
+		and authorization for the OpenStack cloud, including API definition and
+		discovery, token-based authentication, a service catalog, and pluggable
+		backends for identity, token, credential, and policy storage.
+	</longdescription>
+</pkgmetadata>
