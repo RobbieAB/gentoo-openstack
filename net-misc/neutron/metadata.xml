@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">neutron</remote-id>
+		<remote-id type="github">openstack/neutron</remote-id>
+	</upstream>
+	<longdescription>
+		Neutron is the OpenStack networking service.  It provides APIs for
+		defining networks and subnets, attaching interfaces to servers, and
+		creating advanced network services such as routers, firewalls, load
+		balancers, and VPNs, for devices attached to an OpenStack cloud.
+	</longdescription>
+</pkgmetadata>
