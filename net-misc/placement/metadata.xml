@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">openstack-placement</remote-id>
+		<remote-id type="github">openstack/placement</remote-id>
+	</upstream>
+	<longdescription>
+		Placement is the OpenStack resource placement service.  It provides a
+		single source of truth for resource inventory and resource provider
+		placement, used by Nova and other services to track and schedule
+		compute resources.
+	</longdescription>
+</pkgmetadata>
