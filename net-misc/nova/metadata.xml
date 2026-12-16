@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">nova</remote-id>
+		<remote-id type="github">openstack/nova</remote-id>
+	</upstream>
+	<longdescription>
+		Nova is the OpenStack compute service.  It manages the lifecycle of
+		virtual machine instances across a cloud, including boot, schedule,
+		terminate, and associated operations, via a RESTful API and a set of
+		backing daemons for compute, scheduling, and proxying.
+	</longdescription>
+</pkgmetadata>
