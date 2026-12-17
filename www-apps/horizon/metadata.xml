@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">horizon</remote-id>
+		<remote-id type="github">openstack/horizon</remote-id>
+	</upstream>
+	<longdescription>
+		Horizon is the OpenStack dashboard.  It provides a web interface to
+		manage compute, storage, networking, and identity resources, with
+		project, user, and administration panels backed by the OpenStack
+		APIs.
+	</longdescription>
+</pkgmetadata>
