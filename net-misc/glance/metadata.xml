@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">glance</remote-id>
+		<remote-id type="github">openstack/glance</remote-id>
+	</upstream>
+	<longdescription>
+		Glance is the OpenStack image service.  It allows users to discover,
+		register, and retrieve multi-user disk and volume images, including
+		those used as templates or as boot images for instances launched in
+		Nova, with pluggable stores for the actual image data.
+	</longdescription>
+</pkgmetadata>
