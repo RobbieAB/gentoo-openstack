@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">cinder</remote-id>
+		<remote-id type="github">openstack/cinder</remote-id>
+	</upstream>
+	<longdescription>
+		Cinder is the OpenStack block storage service.  It provides
+		"virtual machine disks" through abstraction from the underlying
+		storage technology, managing the creation, deletion, and attachment
+		of volume resources for instances running in Nova, with pluggable
+		backends for the actual storage devices.
+	</longdescription>
+</pkgmetadata>
