@@ -3,3 +3,6 @@
 metadata/md5-cache/
 distfiles/
 packages/
+node_modules/
+package.json
+package-lock.json
