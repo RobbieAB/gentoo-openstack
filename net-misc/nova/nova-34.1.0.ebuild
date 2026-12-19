@@ -22,7 +22,7 @@ SRC_URI="mirror://pypi/n/nova/nova-${PV}.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="~amd64 ~arm64 ~ppc64"
 
 # Nova no longer ships a nova-api daemon: the Compute API (nova.wsgi.osapi_compute,
 # port 8774) and the Metadata API (nova.wsgi.metadata, port 8775) are WSGI

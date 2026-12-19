@@ -118,8 +118,9 @@ usual suspects (requests, stevedore, etc.).
   other services need their main configuration created from the samples
   at `https://docs.openstack.org/<service>/latest/configuration/`
   (rootwrap and logging samples are installed by the ebuilds).
-* All packages are keyworded `~amd64 ~arm64` only, and the ebuilds have
-  not been build-tested on a live system yet.
+* Service packages are keyworded `~amd64 ~arm64 ~ppc64`; account and group
+  packages inherit their eclasses' keywords. The ebuilds have not been
+  build-tested on a live system yet.
 
 ## Maintainer
 
