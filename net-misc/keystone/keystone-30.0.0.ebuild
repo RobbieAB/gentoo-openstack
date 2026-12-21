@@ -7,7 +7,7 @@ DISTUTILS_USE_PEP517=pbr
 # Upstream requires Python >= 3.11, but the OpenStack client libraries in
 # the main Gentoo tree (dependencies of this package) only support Python
 # 3.12 and newer.
-PYTHON_COMPAT=( python3_{12..13} )
+PYTHON_COMPAT=( python3_{12..14} )
 DISTUTILS_SINGLE_IMPL=1
 
 inherit distutils-r1 systemd
