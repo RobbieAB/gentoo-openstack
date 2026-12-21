@@ -9,4 +9,6 @@ ACCT_USER_ID=-1
 
 inherit acct-user
 
+acct-user_add_deps
+
 DESCRIPTION="User for net-misc/glance"
