@@ -73,38 +73,27 @@ on the tree's atoms:
 ## Python compatibility
 
 Upstream requires Python >= 3.11, but the OpenStack client libraries in
-the main tree only support Python 3.12 and newer.  All packages in this
-overlay are therefore restricted to `python3_12` and `python3_13`
-(single-impl builds; select one via `PYTHON_SINGLE_TARGET`).
+the main tree only support Python 3.12 and newer.  Packages in this
+overlay are therefore restricted to `python3_12` and `python3_13`.
+The service packages use single-implementation builds (select one via
+`PYTHON_SINGLE_TARGET`); the Python library packages use multi-implementation
+builds (select them via `PYTHON_TARGETS`).
 
-## Missing dependencies (known gaps)
+## Dependency closure
 
-The ebuilds declare their full direct dependency sets honestly (taken
-from each sdist's metadata), but several of those packages are not in
-the main Gentoo tree and are not packaged here yet.  Until they are
-packaged, the corresponding services cannot be installed.  Most
-transitive dependencies of the missing packages are missing as well.
-
-Notable gaps, grouped:
-
-* **oslo libraries**: oslo-cache, oslo-concurrency, oslo-db, oslo-limit,
-  oslo-messaging, oslo-middleware, oslo-policy, oslo-privsep,
-  oslo-reports, oslo-rootwrap, oslo-service, oslo-upgradecheck,
-  oslo-versionedobjects, oslo-vmware
-* **OpenStack middleware/libraries**: keystonemiddleware, osprofiler,
-  castellan, cursive, futurist, taskflow, tooz, os-brick, glance-store,
-  wsme, microversion-parse, flask-restful, pycadf, pysaml2, eventlet,
-  zstd
-* **Neutron-specific**: neutron-lib, os-ken, os-vif, ovsdbapp,
-  os-resource-classes, os-traits, python-designateclient
-* **Cinder-specific**: python-barbicanclient
-* **Horizon-specific**: django-compressor, django-debreach, and the
-  `dev-python/xstatic-*` set (no xstatic packages remain in the tree)
-
-Common dependencies that *are* in the main tree include keystoneauth1,
+The overlay includes 73 Python ebuilds for dependencies which are absent
+from the main Gentoo tree.  They cover the Oslo libraries, OpenStack
+middleware and clients, Neutron and Cinder libraries, Horizon's Django
+packages, and the required `dev-python/xstatic-*` packages.  The remaining
+dependencies are supplied by the main tree, including keystoneauth1,
 openstacksdk, osc-lib, oslo-config, oslo-context, oslo-i18n, oslo-log,
-oslo-serialization, oslo-utils, ovs, django, sqlalchemy, webob, and the
-usual suspects (requests, stevedore, etc.).
+oslo-serialization, oslo-utils, ovs, django, sqlalchemy, webob, requests,
+and stevedore.
+
+The dependency atoms and version bounds in the service and Python ebuilds
+have been checked against both repositories.  Database backends, messaging
+transports, and node-role-specific packages remain administrator choices as
+described below.
 
 ## Other notes
 

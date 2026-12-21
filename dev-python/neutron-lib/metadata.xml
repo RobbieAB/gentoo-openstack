@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>1799364+RobbieAB@users.noreply.github.com</email>
+		<name>RobbieAB</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">neutron-lib</remote-id>
+	</upstream>
+</pkgmetadata>
