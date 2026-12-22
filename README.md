@@ -14,9 +14,13 @@ Add the overlay to `/etc/portage/repos.conf`:
     masters = gentoo
     auto-sync = false
 
-Then generate the (thin) Manifest before the first merge:
+Then generate the metadata cache and (thin) Manifests before the first merge:
 
-    egencache --repo=gentoo-openstack --update
+    egencache --repo=gentoo-openstack --update --update-manifests
+
+After adding or removing ebuilds, regenerate the Manifests as well:
+
+    egencache --repo=gentoo-openstack --update-manifests
 
 ## Packages
 
