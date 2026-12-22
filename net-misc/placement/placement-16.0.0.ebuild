@@ -21,7 +21,7 @@ HOMEPAGE="
 	https://docs.openstack.org/placement/latest/
 	https://opendev.org/openstack/placement
 "
-SRC_URI="mirror://pypi/o/openstack-placement/openstack_placement-${PV}.tar.gz"
+SRC_URI="https://pypi.org/packages/source/o/openstack-placement/openstack_placement-${PV}.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"
