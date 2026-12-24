@@ -22,14 +22,17 @@ SRC_URI="https://pypi.org/packages/source/${PN:0:1}/${PN}/${P}.tar.gz"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # glance-api and glance-scrubber run as standalone daemons; no WSGI server
-# is required.  A database backend (e.g. dev-db/mariadb or
-# dev-db/postgresql) is selected by the administrator and is therefore not
-# a hard dependency.
+# is required.  Select exactly one database backend with the mysql or postgres
+# USE flag.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/alembic-0.9.6[${PYTHON_USEDEP}]
 		>=dev-python/castellan-0.17.0[${PYTHON_USEDEP}]

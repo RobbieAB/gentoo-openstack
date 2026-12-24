@@ -23,15 +23,18 @@ SRC_URI="https://pypi.org/packages/source/${PN:0:1}/${PN}/${P}.tar.gz"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # The Keystone API is a WSGI application (keystone.wsgi.api:application)
 # served by a WSGI server; this ebuild installs a systemd unit running it
-# under www-servers/uwsgi.  A database backend (e.g. dev-db/mariadb or
-# dev-db/postgresql) is selected by the administrator and is therefore not
-# a hard dependency.
+# under www-servers/uwsgi.  Select exactly one database backend with the
+# mysql or postgres USE flag.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/bcrypt-3.1.3[${PYTHON_USEDEP}]
 		>=dev-python/cryptography-2.7[${PYTHON_USEDEP}]

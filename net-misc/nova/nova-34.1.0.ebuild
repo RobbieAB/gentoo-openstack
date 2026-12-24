@@ -23,20 +23,24 @@ SRC_URI="https://pypi.org/packages/source/n/nova/nova-${PV}.tar.gz"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # Nova no longer ships a nova-api daemon: the Compute API (nova.wsgi.osapi_compute,
 # port 8774) and the Metadata API (nova.wsgi.metadata, port 8775) are WSGI
 # applications served by a WSGI server; this ebuild installs systemd units
 # running them under www-servers/uwsgi.  The nova-compute, nova-conductor,
 # nova-scheduler, and nova-novncproxy daemons are installed as systemd units
-# as well.  A database backend (e.g. dev-db/mariadb or dev-db/postgresql) and a
-# messaging transport are selected by the administrator and are therefore not
-# hard dependencies.  The hypervisor support (e.g. app-emulation/libvirt) is
-# a compute-node specific choice and is not a hard dependency either; see the
-# overlay README.
+# as well.  Select exactly one database backend with the mysql or postgres
+# USE flag.  A messaging transport is selected by the administrator and is
+# not a hard dependency.  The hypervisor support (e.g. app-emulation/libvirt)
+# is a compute-node specific choice and is not a hard dependency either; see
+# the overlay README.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/alembic-1.5.0[${PYTHON_USEDEP}]
 		>=dev-python/castellan-0.16.0[${PYTHON_USEDEP}]

@@ -23,16 +23,19 @@ SRC_URI="https://pypi.org/packages/source/${PN:0:1}/${PN}/${P}.tar.gz"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # The Neutron API is a WSGI application (neutron.wsgi.api:application) served
 # by a WSGI server; this ebuild installs a systemd unit running it under
-# www-servers/uwsgi.  A database backend (e.g. dev-db/mariadb or
-# dev-db/postgresql) is selected by the administrator and is therefore not
-# a hard dependency.  Agent-specific runtime packages (e.g. net-misc/openvswitch)
+# www-servers/uwsgi.  Select exactly one database backend with the mysql or
+# postgres USE flag.  Agent-specific runtime packages (e.g. net-misc/openvswitch)
 # are not hard dependencies either; see the overlay README.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/alembic-1.18.1[${PYTHON_USEDEP}]
 		>=dev-python/debtcollector-1.19.0[${PYTHON_USEDEP}]
