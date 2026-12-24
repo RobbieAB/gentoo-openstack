@@ -23,15 +23,20 @@ SRC_URI="https://pypi.org/packages/source/${PN:0:1}/${PN}/${P}.tar.gz"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # Horizon has no daemon; its WSGI application
 # (openstack_dashboard.wsgi:application) is served by a WSGI server.  This
 # ebuild installs a systemd unit running it under www-servers/uwsgi.
 # Administrators deploying under Apache or another WSGI-capable server can
-# ignore the unit.
+# ignore the unit.  Select exactly one database backend with the mysql or
+# postgres USE flag.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/babel-2.6.0[${PYTHON_USEDEP}]
 		>=dev-python/django-4.2[${PYTHON_USEDEP}]

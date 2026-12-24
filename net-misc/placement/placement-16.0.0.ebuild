@@ -26,15 +26,18 @@ SRC_URI="https://pypi.org/packages/source/o/openstack-placement/openstack_placem
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # The Placement API is a WSGI application (placement.wsgi.api:application)
 # served by a WSGI server; this ebuild installs a systemd unit running it
-# under www-servers/uwsgi.  A database backend (e.g. dev-db/mariadb or
-# dev-db/postgresql) is selected by the administrator and is therefore not
-# a hard dependency.
+# under www-servers/uwsgi.  Select exactly one database backend with the
+# mysql or postgres USE flag.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/jsonschema-3.2.0[${PYTHON_USEDEP}]
 		>=dev-python/keystonemiddleware-4.18.0[${PYTHON_USEDEP}]

@@ -95,15 +95,18 @@ oslo-serialization, oslo-utils, ovs, django, sqlalchemy, webob, requests,
 and stevedore.
 
 The dependency atoms and version bounds in the service and Python ebuilds
-have been checked against both repositories.  Database backends, messaging
-transports, and node-role-specific packages remain administrator choices as
-described below.
+have been checked against both repositories.  The seven service ebuilds require
+exactly one database backend, selected with the `mysql` or `postgres` USE flag.
+Messaging transports and node-role-specific packages remain administrator
+choices as described below.
 
 ## Other notes
 
-* Database backends (e.g. `dev-db/mariadb`, `dev-db/postgresql`) and the
-  messaging transport (e.g. `net-misc/rabbitmq-server`) are administrator
-  choices and are deliberately not hard dependencies.
+* The seven service packages require exactly one of `dev-db/mysql` or
+  `dev-db/postgresql`. Set `USE="mysql"` or `USE="postgres"` for each package
+  (or globally) to select the desired backend. The messaging transport
+  (e.g. `net-misc/rabbitmq-server`) remains an administrator choice and is not
+  a hard dependency.
 * Node-role specific packages (e.g. `app-emulation/libvirt` for compute
   nodes, `net-misc/openvswitch` for OVS agents, storage-backend packages
   for cinder-volume) are not hard dependencies either.

@@ -22,15 +22,18 @@ SRC_URI="https://pypi.org/packages/source/${PN:0:1}/${PN}/${P}.tar.gz"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~ppc64"
+IUSE="mysql postgres"
+REQUIRED_USE="^^ ( mysql postgres )"
 
 # All Cinder daemons (including cinder-api) run as standalone processes;
-# no WSGI server is required.  A database backend (e.g. dev-db/mariadb or
-# dev-db/postgresql) is selected by the administrator and is therefore not
-# a hard dependency.  Storage-backend specific packages (e.g. for Ceph,
+# no WSGI server is required.  Select exactly one database backend with the
+# mysql or postgres USE flag.  Storage-backend specific packages (e.g. for Ceph,
 # Pure Storage, ...) are extras and are not declared here.
 
 RDEPEND="
 	${PYTHON_DEPS}
+	mysql? ( dev-db/mysql )
+	postgres? ( dev-db/postgresql )
 	$(python_gen_cond_dep '
 		>=dev-python/cachetools-4.2.1[${PYTHON_USEDEP}]
 		>=dev-python/castellan-3.7.0[${PYTHON_USEDEP}]
